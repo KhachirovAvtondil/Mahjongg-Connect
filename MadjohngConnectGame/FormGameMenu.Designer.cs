@@ -44,6 +44,8 @@
             this.buttonSettingsAct = new System.Windows.Forms.Button();
             this.labelLVLCount = new System.Windows.Forms.Label();
             this.labelTimer = new System.Windows.Forms.Label();
+            this.buttonResetAgain = new System.Windows.Forms.Button();
+            this.buttonRandomize = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPanel)).BeginInit();
             this.SuspendLayout();
             // 
@@ -67,7 +69,7 @@
             this.Column8,
             this.Column9,
             this.Column10});
-            this.dataGridViewPanel.Location = new System.Drawing.Point(22, 149);
+            this.dataGridViewPanel.Location = new System.Drawing.Point(25, 91);
             this.dataGridViewPanel.MultiSelect = false;
             this.dataGridViewPanel.Name = "dataGridViewPanel";
             this.dataGridViewPanel.ReadOnly = true;
@@ -190,11 +192,37 @@
             this.labelTimer.AutoSize = true;
             this.labelTimer.BackColor = System.Drawing.Color.Transparent;
             this.labelTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelTimer.Location = new System.Drawing.Point(341, 91);
+            this.labelTimer.Location = new System.Drawing.Point(332, 42);
             this.labelTimer.Name = "labelTimer";
             this.labelTimer.Size = new System.Drawing.Size(80, 37);
             this.labelTimer.TabIndex = 5;
             this.labelTimer.Text = "0:00";
+            // 
+            // buttonResetAgain
+            // 
+            this.buttonResetAgain.BackColor = System.Drawing.Color.Transparent;
+            this.buttonResetAgain.BackgroundImage = global::MadjohngConnectGame.Properties.Resources.wood_btn_end_panel;
+            this.buttonResetAgain.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.buttonResetAgain.Font = new System.Drawing.Font("Segoe Print", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonResetAgain.Location = new System.Drawing.Point(12, 513);
+            this.buttonResetAgain.Name = "buttonResetAgain";
+            this.buttonResetAgain.Size = new System.Drawing.Size(127, 36);
+            this.buttonResetAgain.TabIndex = 6;
+            this.buttonResetAgain.Text = "Начать сначала";
+            this.buttonResetAgain.UseVisualStyleBackColor = false;
+            // 
+            // buttonRandomize
+            // 
+            this.buttonRandomize.BackColor = System.Drawing.Color.Transparent;
+            this.buttonRandomize.BackgroundImage = global::MadjohngConnectGame.Properties.Resources.wood_btn_end_panel;
+            this.buttonRandomize.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.buttonRandomize.Font = new System.Drawing.Font("Segoe Print", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonRandomize.Location = new System.Drawing.Point(614, 513);
+            this.buttonRandomize.Name = "buttonRandomize";
+            this.buttonRandomize.Size = new System.Drawing.Size(136, 35);
+            this.buttonRandomize.TabIndex = 7;
+            this.buttonRandomize.Text = "Перемешать";
+            this.buttonRandomize.UseVisualStyleBackColor = false;
             // 
             // FormGameMenu
             // 
@@ -203,6 +231,8 @@
             this.BackgroundImage = global::MadjohngConnectGame.Properties.Resources.soft_paws_wallpaper_bg;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(784, 561);
+            this.Controls.Add(this.buttonRandomize);
+            this.Controls.Add(this.buttonResetAgain);
             this.Controls.Add(this.labelTimer);
             this.Controls.Add(this.labelLVLCount);
             this.Controls.Add(this.buttonSettingsAct);
@@ -237,5 +267,7 @@
         private System.Windows.Forms.Button buttonSettingsAct;
         private System.Windows.Forms.Label labelLVLCount;
         private System.Windows.Forms.Label labelTimer;
+        private System.Windows.Forms.Button buttonResetAgain;
+        private System.Windows.Forms.Button buttonRandomize;
     }
 }

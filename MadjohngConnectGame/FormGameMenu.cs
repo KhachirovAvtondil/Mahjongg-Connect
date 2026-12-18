@@ -14,6 +14,25 @@ namespace MadjohngConnectGame
     {
         int[,] panel = new int[8, 10];
 
+        Bitmap[] bitmapTiles = new Bitmap[]
+       {
+            new Bitmap("images/01_cat.png"),
+            new Bitmap("images/02_dog.png"),
+            new Bitmap("images/03_rabbit.png"),
+            new Bitmap("images/04_hamster.png"),
+            new Bitmap("images/05_parrot.png"),
+            new Bitmap("images/06_turtle.png"),
+            new Bitmap("images/07_goldfish.png"),
+            new Bitmap("images/08_mouse.png"),
+            new Bitmap("images/09_piglet.png"),
+            new Bitmap("images/10_chick.png")
+       };
+
+        int[,] field;
+        int firstRow = -1, firstCol = -1;
+        int pairsLeft = 10;
+
+
         void buildPanel(int[,] m, DataGridView grid)
         {
             for (int row = 0; row < m.GetLength(0); row++)
@@ -30,6 +49,10 @@ namespace MadjohngConnectGame
             InitializeComponent();
             dataGridViewPanel.Rows.Add(8);
             buildPanel(panel, dataGridViewPanel);
+
+            LoadLevel(1);
+            CreateVisualField();
+            ShowVisualField();
         }
 
         private void FormGameMenu_Load(object sender, EventArgs e)
