@@ -32,7 +32,7 @@ namespace MadjohngConnectGame
         int[,] field;
         int firstRow = -1, firstCol = -1;
         int pairsLeft = 10;
-        int TimeInSeconds = 20;
+        int TimeInSeconds = 5;
 
 
         void buildPanel(int[,] m, DataGridView grid)
@@ -102,7 +102,7 @@ namespace MadjohngConnectGame
 
         void ShowVisualField()
         {
-            labelTimer.Text = "0:20";
+            labelTimer.Text = "0:05";
             timerCounts.Start();
             for (int i = 0; i < field.GetLength(0); i++)
             {
@@ -145,15 +145,34 @@ namespace MadjohngConnectGame
 
             int minutes = TimeInSeconds / 60;
             int seconds = TimeInSeconds % 60;
-            labelTimer.Text = $"{minutes}:0{seconds:D2}";
+            labelTimer.Text = $"{minutes}:{seconds:D2}";
 
             if (TimeInSeconds <= 0)
             {
                 timerCounts.Stop();
                 FormLosePanel ThinkingToLong = new FormLosePanel();
                 ThinkingToLong.Show();
+                this.Close();
             }
+       
         
+        }
+
+        private void buttonResetAgain_Click(object sender, EventArgs e)
+        {
+            timerCounts.Stop();
+
+            firstRow = -1;
+            firstCol = -1;
+            pairsLeft = 10;
+
+            TimeInSeconds = 5;
+            labelTimer.Text = "0:05";
+
+            LoadLevel(1);
+            ShowVisualField();
+
+            timerCounts.Start();
         }
 
         private void buttonSettingsAct_Click(object sender, EventArgs e)

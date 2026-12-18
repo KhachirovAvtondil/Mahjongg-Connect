@@ -43,6 +43,7 @@
             this.buttonBacknLVLS.Size = new System.Drawing.Size(36, 33);
             this.buttonBacknLVLS.TabIndex = 0;
             this.buttonBacknLVLS.UseVisualStyleBackColor = false;
+            this.buttonBacknLVLS.Click += new System.EventHandler(this.buttonBacknLVLS_Click);
             // 
             // buttonBacknHome
             // 
@@ -54,6 +55,7 @@
             this.buttonBacknHome.Size = new System.Drawing.Size(36, 33);
             this.buttonBacknHome.TabIndex = 0;
             this.buttonBacknHome.UseVisualStyleBackColor = false;
+            this.buttonBacknHome.Click += new System.EventHandler(this.buttonBacknHome_Click);
             // 
             // buttonTryAgain
             // 

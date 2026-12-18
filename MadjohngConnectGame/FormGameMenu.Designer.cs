@@ -212,6 +212,7 @@
             this.buttonResetAgain.TabIndex = 6;
             this.buttonResetAgain.Text = "Начать сначала";
             this.buttonResetAgain.UseVisualStyleBackColor = false;
+            this.buttonResetAgain.Click += new System.EventHandler(this.buttonResetAgain_Click);
             // 
             // buttonRandomize
             // 
