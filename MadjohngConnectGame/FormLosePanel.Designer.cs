@@ -67,6 +67,7 @@
             this.buttonTryAgain.TabIndex = 1;
             this.buttonTryAgain.Text = "Повторить";
             this.buttonTryAgain.UseVisualStyleBackColor = false;
+            this.buttonTryAgain.Click += new System.EventHandler(this.buttonTryAgain_Click);
             // 
             // FormLosePanel
             // 

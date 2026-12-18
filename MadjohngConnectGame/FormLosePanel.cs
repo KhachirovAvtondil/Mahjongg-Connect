@@ -16,5 +16,12 @@ namespace MadjohngConnectGame
         {
             InitializeComponent();
         }
+
+        private void buttonTryAgain_Click(object sender, EventArgs e)
+        {
+            FormGameMenu Attempt = new FormGameMenu();
+            Attempt.ShowDialog();
+            this.Close();
+        }
     }
 }

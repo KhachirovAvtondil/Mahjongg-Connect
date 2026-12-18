@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.dataGridViewPanel = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -46,6 +47,7 @@
             this.labelTimer = new System.Windows.Forms.Label();
             this.buttonResetAgain = new System.Windows.Forms.Button();
             this.buttonRandomize = new System.Windows.Forms.Button();
+            this.timerCounts = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPanel)).BeginInit();
             this.SuspendLayout();
             // 
@@ -224,6 +226,11 @@
             this.buttonRandomize.Text = "Перемешать";
             this.buttonRandomize.UseVisualStyleBackColor = false;
             // 
+            // timerCounts
+            // 
+            this.timerCounts.Interval = 1000;
+            this.timerCounts.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
             // FormGameMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -269,5 +276,6 @@
         private System.Windows.Forms.Label labelTimer;
         private System.Windows.Forms.Button buttonResetAgain;
         private System.Windows.Forms.Button buttonRandomize;
+        private System.Windows.Forms.Timer timerCounts;
     }
 }
