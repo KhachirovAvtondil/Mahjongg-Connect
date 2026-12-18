@@ -211,7 +211,7 @@
             this.Controls.Add(this.dataGridViewPanel);
             this.DoubleBuffered = true;
             this.Name = "FormGameMenu";
-            this.Text = "FormGameMenu";
+            this.Text = "ИГРА";
             this.Load += new System.EventHandler(this.FormGameMenu_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPanel)).EndInit();
             this.ResumeLayout(false);

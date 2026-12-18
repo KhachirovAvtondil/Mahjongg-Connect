@@ -78,7 +78,7 @@
             this.Controls.Add(this.buttonBackLevelsAgn);
             this.DoubleBuffered = true;
             this.Name = "FormWinPanel";
-            this.Text = "FormWinPanel";
+            this.Text = "ПОБЕДА";
             this.ResumeLayout(false);
 
         }

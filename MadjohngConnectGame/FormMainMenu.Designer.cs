@@ -103,6 +103,7 @@
             this.Controls.Add(this.buttonLevels);
             this.DoubleBuffered = true;
             this.Name = "FormMainMenu";
+            this.Text = "ГЛАВНОЕ МЕНЮ";
             this.ResumeLayout(false);
 
         }

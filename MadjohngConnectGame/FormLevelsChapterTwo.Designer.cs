@@ -147,7 +147,7 @@
             this.Controls.Add(this.labelBannerCH2);
             this.Controls.Add(this.buttonArrowLeft);
             this.Name = "FormLevelsChapterTwo";
-            this.Text = "FormLevelsChapterTwo";
+            this.Text = "ГЛАВА ВТОРАЯ";
             this.ResumeLayout(false);
 
         }

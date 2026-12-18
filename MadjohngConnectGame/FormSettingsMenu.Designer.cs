@@ -95,7 +95,7 @@
             this.Controls.Add(this.buttonMussicSet);
             this.DoubleBuffered = true;
             this.Name = "FormSettingsMenu";
-            this.Text = "FormSettingsMenu";
+            this.Text = "МЕНЮ НАСТРОЕК";
             this.ResumeLayout(false);
 
         }

@@ -80,7 +80,7 @@
             this.Controls.Add(this.buttonBacknLVLS);
             this.DoubleBuffered = true;
             this.Name = "FormLosePanel";
-            this.Text = "FormLosePanel";
+            this.Text = "ПОРАЖЕНИЕ";
             this.ResumeLayout(false);
 
         }
