@@ -43,6 +43,7 @@
             this.buttonBackLevelsAgn.Size = new System.Drawing.Size(41, 37);
             this.buttonBackLevelsAgn.TabIndex = 0;
             this.buttonBackLevelsAgn.UseVisualStyleBackColor = false;
+            this.buttonBackLevelsAgn.Click += new System.EventHandler(this.buttonBackLevelsAgn_Click);
             // 
             // buttonContinuePlay
             // 
@@ -54,6 +55,7 @@
             this.buttonContinuePlay.TabIndex = 1;
             this.buttonContinuePlay.Text = "Следующий уровень";
             this.buttonContinuePlay.UseVisualStyleBackColor = true;
+            this.buttonContinuePlay.Click += new System.EventHandler(this.buttonContinuePlay_Click);
             // 
             // buttonHomeAgn
             // 
@@ -65,6 +67,7 @@
             this.buttonHomeAgn.Size = new System.Drawing.Size(41, 37);
             this.buttonHomeAgn.TabIndex = 2;
             this.buttonHomeAgn.UseVisualStyleBackColor = false;
+            this.buttonHomeAgn.Click += new System.EventHandler(this.buttonHomeAgn_Click);
             // 
             // FormWinPanel
             // 

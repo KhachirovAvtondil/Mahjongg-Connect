@@ -81,6 +81,7 @@
             this.dataGridViewPanel.ScrollBars = System.Windows.Forms.ScrollBars.None;
             this.dataGridViewPanel.Size = new System.Drawing.Size(735, 400);
             this.dataGridViewPanel.TabIndex = 0;
+            this.dataGridViewPanel.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewPanel_CellClick);
             // 
             // Column1
             // 

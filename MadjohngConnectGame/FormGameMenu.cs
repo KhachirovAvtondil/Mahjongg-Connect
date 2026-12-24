@@ -13,6 +13,7 @@ namespace MadjohngConnectGame
 {
     public partial class FormGameMenu : Form
     {
+        int levelnumber = 1;
         int[,] panel = new int[8, 10];
 
         Bitmap[] bitmapTiles = new Bitmap[]
@@ -32,7 +33,7 @@ namespace MadjohngConnectGame
         int[,] field;
         int firstRow = -1, firstCol = -1;
         int pairsLeft = 10;
-        int TimeInSeconds = 5;
+        int TimeInSeconds = 120;
 
 
         void buildPanel(int[,] m, DataGridView grid)
@@ -46,20 +47,22 @@ namespace MadjohngConnectGame
                 }
             }
         }
-        public FormGameMenu()
+        public FormGameMenu(int level = 1)
         {
             InitializeComponent();
-            dataGridViewPanel.Rows.Add(8);
+
+                dataGridViewPanel.Rows.Add(8);
             buildPanel(panel, dataGridViewPanel);
 
-            LoadLevel(1);
+            levelnumber = level;
+            LoadLevel(levelnumber);
             CreateVisualField();
             ShowVisualField();
         }
 
         void LoadLevel(int level)
         {
-            StreamReader fileLevels = new StreamReader("Levels/Levelsmadjohng.txt");
+            StreamReader fileLevels = new StreamReader($"Levels/Level{level}.txt");
             string[] temp = fileLevels.ReadLine().Split();
             int row = Convert.ToInt32(temp[0]);
             int col = Convert.ToInt32(temp[1]);
@@ -102,7 +105,7 @@ namespace MadjohngConnectGame
 
         void ShowVisualField()
         {
-            labelTimer.Text = "0:05";
+            labelTimer.Text = "2:00";
             timerCounts.Start();
             for (int i = 0; i < field.GetLength(0); i++)
             {
@@ -166,13 +169,85 @@ namespace MadjohngConnectGame
             firstCol = -1;
             pairsLeft = 10;
 
-            TimeInSeconds = 5;
-            labelTimer.Text = "0:05";
+            TimeInSeconds = 120;
+            labelTimer.Text = "2:00";
 
-            LoadLevel(1);
+            LoadLevel(levelnumber);
             ShowVisualField();
 
             timerCounts.Start();
+        }
+
+        private void dataGridViewPanel_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            int row = e.RowIndex;
+            int col = e.ColumnIndex;
+
+            if (field[row, col] == 0 || !IsTileFree(row, col))
+            {
+                dataGridViewPanel.ClearSelection();
+                return;
+            }
+
+            if (firstRow == -1)
+            {
+                firstRow = row;
+                firstCol = col;
+                dataGridViewPanel[col, row].Style.BackColor = Color.LightYellow;
+                dataGridViewPanel.ClearSelection();
+                return;
+            }
+
+            if (firstRow == row && firstCol == col)
+            {
+                dataGridViewPanel[firstCol, firstRow].Style.BackColor = Color.White;
+                firstRow = -1;
+                firstCol = -1;
+                dataGridViewPanel.ClearSelection();
+                return;
+            }
+            dataGridViewPanel[firstCol, firstRow].Style.BackColor = Color.White;
+
+            if (field[firstRow, firstCol] == field[row, col])
+            {
+                field[firstRow, firstCol] = 0;
+                field[row, col] = 0;
+
+                dataGridViewPanel[firstCol, firstRow].Value = null;
+                dataGridViewPanel[col, row].Value = null;
+
+                pairsLeft--;
+                if (pairsLeft <= 0)
+                {
+                    timerCounts.Stop();
+                    FormWinPanel win = new FormWinPanel(levelnumber);
+                    win.Show();
+                    this.Close();
+                    return;
+                }
+            }
+            firstRow = -1;
+            firstCol = -1;
+            dataGridViewPanel.ClearSelection();
+        }
+
+
+        bool IsTileFree(int r, int c)
+        {
+            int rows = field.GetLength(0);
+            int cols = field.GetLength(1);
+
+            if (r == 0 || r == rows - 1 || c == 0 || c == cols - 1)
+                return true;
+
+            if (field[r - 1, c] == 0) return true;
+            if (field[r + 1, c] == 0) return true;
+            if (field[r, c - 1] == 0) return true;
+            if (field[r, c + 1] == 0) return true;
+
+            return false;
         }
 
         private void buttonSettingsAct_Click(object sender, EventArgs e)

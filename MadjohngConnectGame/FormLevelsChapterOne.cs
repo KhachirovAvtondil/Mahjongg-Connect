@@ -32,5 +32,19 @@ namespace MadjohngConnectGame
             this.Close();
            
         }
+
+        private void buttonLVL1_Click(object sender, EventArgs e)
+        {
+            FormGameMenu game = new FormGameMenu(1); 
+            game.Show();
+            this.Close();
+        }
+
+        private void buttonLVL2_Click(object sender, EventArgs e)
+        {
+            FormGameMenu game = new FormGameMenu(2);
+            game.Show();
+            this.Close();
+        }
     }
 }

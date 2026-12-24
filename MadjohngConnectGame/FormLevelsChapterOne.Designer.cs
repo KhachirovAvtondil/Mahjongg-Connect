@@ -45,6 +45,7 @@
             resources.ApplyResources(this.buttonLVL1, "buttonLVL1");
             this.buttonLVL1.Name = "buttonLVL1";
             this.buttonLVL1.UseVisualStyleBackColor = true;
+            this.buttonLVL1.Click += new System.EventHandler(this.buttonLVL1_Click);
             // 
             // buttonLVL2
             // 
@@ -52,6 +53,7 @@
             resources.ApplyResources(this.buttonLVL2, "buttonLVL2");
             this.buttonLVL2.Name = "buttonLVL2";
             this.buttonLVL2.UseVisualStyleBackColor = true;
+            this.buttonLVL2.Click += new System.EventHandler(this.buttonLVL2_Click);
             // 
             // buttonLVL3
             // 
